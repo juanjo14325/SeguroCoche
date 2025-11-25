@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/paso1.css">
+    <title>Paso2</title>
+</head>
+<body>
+<form th:action="@{/seguros/calculos/cotizacion/paso2}" th:object="${cotizacionSeguro}" method="post">
+
+    <label for="marca">Marca</label>
+    <input id="marca" type="text" th:field="*{marca}"/>
+
+    <label for="modelo">Modelo</label>
+    <input id="modelo" type="text" th:field="*{modelo}"/>
+
+    <label for="anioMat">Año matriculacion</label>
+    <input id="anioMat" type="text" th:field="*{anioMat}"/>
+
+    <label for="uso"> Uso del vehiculo</label>
+    <input id="uso" type="radio" th:field="*{uso}" value="PRIVADO"/><label for="uso">Privado</label>
+    <input id="uso2" type="radio" th:field="*{uso}" value="PROFESIONAL"/><label for="uso2">Profesional</label>
+
+    <a href="/seguros/calculos/cotizacion/paso1">
+    <button type="button">Anterior</button>
+    </a>
+    <a href="/seguros/calculos/cotizacion/paso3">
+    <button>Siguiente</button>
+    </a>
+</form>
+</body>
+</html>

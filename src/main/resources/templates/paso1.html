@@ -2,12 +2,24 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="/paso1.css">
     <title>Paso1</title>
 </head>
 <body>
-    <form th:action="@{/seguros/calculos/cotizacion/paso1}" th:object="${}" method="post">
+    <form th:action="@{/seguros/calculos/cotizacion/paso1}" th:object="${cotizacionSeguro}" method="post">
 
-        <button>Enviar</button>
+        <label for="nombre">Nombre y apellidos</label>
+        <input id="nombre" type="text" th:field="*{nombre}"/>
+
+        <label for="edad">Edad</label>
+        <input id="edad" type="text" th:field="*{edad}"/>
+
+        <label for="aniosCarnet">Años carnet</label>
+        <input id="aniosCarnet" type="text" th:field="*{aniosCarnet}"/>
+
+        <a href="/seguros/calculos/cotizacion/paso2">
+        <button>Siguiente</button>
+        </a>
     </form>
 </body>
 </html>
